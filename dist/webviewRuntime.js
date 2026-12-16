@@ -189,7 +189,7 @@ function __chatexRender(state, box, code) {
             }
             box.style.display = "block";
             if (!box.__cxTouched) {
-                __chatexFit(box);
+                __chatexFit(box, true);
             }
         }
         catch {
@@ -309,7 +309,7 @@ function __chatexEnsureViewer(box) {
         expandBtn.innerHTML = icon("expand");
         expandBtn.title = "Open full screen (Esc to close)";
         box.__cxTouched = false;
-        __chatexFit(box);
+        __chatexFit(box, true);
     };
     const expandBtn = mkBtn("expand", "Open full screen (Esc to close)", () => {
         if (overlay) { closeOverlay(); return; }
@@ -359,9 +359,8 @@ function __chatexEnsureViewer(box) {
     return content;
 }
 /**
- * Fit the diagram to the viewport. Contain mode (strict): the whole diagram is scaled to fit both
- * width and height, down to 10%. Automatic mode (first render): never below 60%, so a very wide
- * diagram stays readable and scrolls sideways. Inline the viewport grows with the diagram up to 70%
+ * Fit the diagram to the viewport. Contain mode (strict, used on first render and by Fit): the whole
+ * diagram is scaled to fit both width and height, down to 10%. Non-strict mode: never below 60%. Inline the viewport grows with the diagram up to 70%
  * of the window; expanded it fills the screen. A 44px strip on top is kept free for the icon bar.
  */
 function __chatexFit(box, strict) {
