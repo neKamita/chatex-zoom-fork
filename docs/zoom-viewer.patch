@@ -1,5 +1,5 @@
---- dist/webviewRuntime.js.orig	2026-12-16 13:58:22.825424799 +0500
-+++ dist/webviewRuntime.js	2026-12-16 14:17:13.826986451 +0500
+--- webviewRuntime.js.orig	2026-12-16 13:58:22.825424799 +0500
++++ webviewRuntime.js	2026-12-16 14:25:14.134734885 +0500
 @@ -168,7 +168,7 @@
              const classes = document.body.classList;
              const theme = classes.contains("vscode-dark") || classes.contains("vscode-high-contrast") ? "dark" : "default";
@@ -9,7 +9,7 @@
                  state.theme = theme;
              }
              if (!(await mermaid.parse(code, { suppressErrors: true }))) {
-@@ -178,14 +178,217 @@
+@@ -178,14 +178,216 @@
              if (box.__chatexSource !== code) {
                  return;
              }
@@ -25,7 +25,7 @@
 +            }
              box.style.display = "block";
 +            if (!box.__cxTouched) {
-+                __chatexFit(box);
++                __chatexFit(box, true);
 +            }
          }
          catch {
@@ -145,7 +145,7 @@
 +        expandBtn.innerHTML = icon("expand");
 +        expandBtn.title = "Open full screen (Esc to close)";
 +        box.__cxTouched = false;
-+        __chatexFit(box);
++        __chatexFit(box, true);
 +    };
 +    const expandBtn = mkBtn("expand", "Open full screen (Esc to close)", () => {
 +        if (overlay) { closeOverlay(); return; }
@@ -195,9 +195,8 @@
 +    return content;
 +}
 +/**
-+ * Fit the diagram to the viewport. Contain mode (strict): the whole diagram is scaled to fit both
-+ * width and height, down to 10%. Automatic mode (first render): never below 60%, so a very wide
-+ * diagram stays readable and scrolls sideways. Inline the viewport grows with the diagram up to 70%
++ * Fit the diagram to the viewport. Contain mode (strict, used on first render and by Fit): the whole
++ * diagram is scaled to fit both width and height, down to 10%. Non-strict mode: never below 60%. Inline the viewport grows with the diagram up to 70%
 + * of the window; expanded it fills the screen. A 44px strip on top is kept free for the icon bar.
 + */
 +function __chatexFit(box, strict) {
@@ -228,7 +227,7 @@
  /**
   * Node before which a Mermaid box is inserted: the code block wrapper that also holds the
   * absolutely positioned copy button, so the button does not cover the diagram. Falls back to the
-@@ -206,7 +409,6 @@
+@@ -206,7 +408,6 @@
              box.className = "chatex-node chatex-mermaid";
              Object.assign(box.style, {
                  display: "none",
@@ -236,7 +235,7 @@
                  background: "var(--vscode-editor-background)",
                  padding: "8px",
                  borderRadius: "4px",
-@@ -287,6 +489,8 @@
+@@ -287,6 +488,8 @@
          __chatexResolveImage,
          __chatexBlockedSource,
          __chatexSyncImages,

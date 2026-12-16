@@ -1,6 +1,10 @@
 # Changelog
 
-## Fork (based on upstream 0.1.2)
+## 0.1.3
+
+- A new diagram is shown fully fitted (width and height), same as the Fit button.
+
+## 0.1.2 (fork, based on upstream 0.1.2)
 
 - Interactive Mermaid viewer: zoom, pan, fit, expand, copy buttons, selectable text. See README.
 

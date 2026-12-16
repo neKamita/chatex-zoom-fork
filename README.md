@@ -16,7 +16,7 @@ Only the Mermaid viewer in `dist/webviewRuntime.js`:
 - Zoom: Ctrl + mouse wheel (plain wheel when expanded), zoom buttons, 1:1 button.
 - Pan: drag the diagram background. Dragging on a label selects text instead.
 - Selectable text: labels are plain SVG text, not HTML inside a picture.
-- Fit: scales the whole diagram to the viewport (double-click also works).
+- Fit: scales the whole diagram to the viewport, on first render and on demand (double-click also works).
 - Expand: full-screen view, close with the button or Esc.
 - Copy buttons: copy the Mermaid source or the SVG markup.
 - Floating icon bar inside the diagram; the viewport height follows the diagram.
