@@ -1,0 +1,114 @@
+{
+	"name": "chatex-zoom-fork",
+	"displayName": "ChatEx Zoom Fork - Mermaid zoom for Claude Code",
+	"description": "%extension.description%",
+	"version": "0.1.2",
+	"publisher": "nekamita",
+	"author": {
+		"name": "yacper",
+		"email": "yacper@gmail.com"
+	},
+	"license": "MIT",
+	"icon": "icon.png",
+	"keywords": [
+		"claude",
+		"claude-code",
+		"mermaid",
+		"image",
+		"markdown",
+		"diagram",
+		"webview",
+		"paseo",
+		"session",
+		"history"
+	],
+	"galleryBanner": {
+		"color": "#1f2937",
+		"theme": "dark"
+	},
+	"pricing": "Free",
+	"engines": {
+		"vscode": "^1.94.0"
+	},
+	"categories": [
+		"Visualization",
+		"Other"
+	],
+	"main": "./dist/extension.js",
+	"l10n": "./l10n",
+	"extensionKind": [
+		"workspace"
+	],
+	"activationEvents": [
+		"onStartupFinished"
+	],
+	"contributes": {
+		"commands": [
+			{
+				"command": "chatex.patch",
+				"title": "%command.patch%",
+				"category": "ChatEx"
+			},
+			{
+				"command": "chatex.restore",
+				"title": "%command.restore%",
+				"category": "ChatEx"
+			},
+			{
+				"command": "chatex.showStatus",
+				"title": "%command.showStatus%",
+				"category": "ChatEx"
+			}
+		],
+		"configuration": {
+			"title": "ChatEx - Claude Code Enhancements",
+			"properties": {
+				"chatex.autoPatch": {
+					"type": "boolean",
+					"default": true,
+					"markdownDescription": "%config.autoPatch%"
+				},
+				"chatex.showSdkSessions": {
+					"type": "boolean",
+					"default": true,
+					"markdownDescription": "%config.showSdkSessions%"
+				},
+				"chatex.paseoTitles": {
+					"type": "boolean",
+					"default": true,
+					"markdownDescription": "%config.paseoTitles%"
+				}
+			}
+		}
+	},
+	"scripts": {
+		"clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\"",
+		"vendor": "node scripts/copy-mermaid.js",
+		"compile": "npm run clean && npm run vendor && tsc -p .",
+		"watch": "tsc -watch -p .",
+		"test": "npm run compile && node --test \"dist/tests/*.test.js\"",
+		"package": "npm run compile && node scripts/package-vsix.js",
+		"publish:marketplace": "node scripts/publish-marketplace.js",
+		"vscode:uninstall": "node ./dist/uninstall.js"
+	},
+	"devDependencies": {
+		"@types/node": "^20.14.10",
+		"@types/vscode": "~1.94.0",
+		"@vscode/vsce": "^3.9.2",
+		"mermaid": "^12.2.0",
+		"typescript": "^5.5.3"
+	},
+	"__metadata": {
+		"installedTimestamp": 1797411291626,
+		"targetPlatform": "undefined",
+		"size": 5596681
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/neKamita/chatex-zoom-fork.git"
+	},
+	"bugs": {
+		"url": "https://github.com/neKamita/chatex-zoom-fork/issues"
+	},
+	"homepage": "https://github.com/neKamita/chatex-zoom-fork#readme"
+}

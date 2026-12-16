@@ -1,0 +1,19 @@
+{
+    "Claude Code is not installed in {0}.": "在 {0} 中未找到 Claude Code。",
+    "Patched Claude Code {0}. Reload the window to apply.": "已为 Claude Code {0} 打补丁成功，重新加载窗口后生效。",
+    "Claude Code {0} is already patched.": "Claude Code {0} 已打过补丁，无需操作。",
+    "Failed to patch Claude Code {0}; its files were left unchanged. This Claude Code version may need an update of this extension. Details: {1}": "Claude Code {0} 打补丁失败，原文件未做任何修改。该 Claude Code 版本可能需要本插件更新后才能支持。详情：{1}",
+    "Restore": "还原",
+    "Restore the original Claude Code files? Automatic patching will be turned off.": "确定还原 Claude Code 原始文件吗？自动打补丁将被关闭。",
+    "Failed to restore some Claude Code files: {0}": "部分 Claude Code 文件还原失败：{0}",
+    "Restored Claude Code {0}. Reload the window to apply.": "已还原 Claude Code {0}，重新加载窗口后生效。",
+    "Claude Code files are already original.": "Claude Code 文件已是原始状态。",
+    "Running Claude Code {0} is patched (patch v{1}).": "当前运行的 Claude Code {0} 已打补丁（补丁 v{1}）。",
+    "Running Claude Code {0} is not fully patched: {1}.": "当前运行的 Claude Code {0} 补丁不完整：{1}。",
+    "Claude Code is installed but not active in this window.": "Claude Code 已安装，但未在当前窗口中启用。",
+    "Reload Window": "重新加载窗口",
+    "Show Log": "查看日志",
+    "Uninstall": "卸载",
+    "ChatEx replaces \"Image & Mermaid for Claude Code\". Uninstall the old extension? ChatEx patches Claude Code again after it is removed.": "ChatEx 已取代“Image & Mermaid for Claude Code”。是否卸载旧扩展？旧扩展移除后，ChatEx 会重新为 Claude Code 打补丁。",
+    "Don't Ask Again": "不再询问"
+}

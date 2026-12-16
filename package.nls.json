@@ -1,0 +1,9 @@
+{
+    "extension.description": "Enhance the Claude Code chat panel: show local Markdown images, render Mermaid diagrams, list sessions started through the Agent SDK (such as Paseo) in the session history, and re-apply automatically after Claude Code updates.",
+    "command.patch": "Apply Patch Now",
+    "command.restore": "Restore Original Claude Code Files",
+    "command.showStatus": "Show Patch Status",
+    "config.autoPatch": "Patch Claude Code automatically on startup and after Claude Code updates. Turned off by `Restore Original Claude Code Files`.",
+    "config.showSdkSessions": "List sessions started through the Agent SDK (for example by Paseo on a phone, entrypoint `sdk-cli`) in the Claude Code session history. Takes effect the next time the session list is opened; no re-patch needed.",
+    "config.paseoTitles": "Show sessions started by Paseo with their Paseo title in the Claude Code session history, instead of their last prompt. A title set with Rename in VS Code still wins. Takes effect the next time the session list is opened."
+}
