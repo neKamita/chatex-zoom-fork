@@ -5,6 +5,12 @@ MIT licensed). It keeps everything the original does (local images and Mermaid d
 Claude Code chat panel for VS Code) and replaces the static Mermaid picture with an interactive
 viewer.
 
+**This extension modifies the Claude Code extension.** It rewrites two files of the installed Claude
+Code extension in place (`extension.js` and `webview/index.js`) and adds a bundled Mermaid library.
+A backup of each original file is kept next to it as `*.orig`, and `ChatEx: Restore Original Claude
+Code Files` puts them back. Claude Code updates replace the patched files, so the patch is applied
+again automatically or with `ChatEx: Apply Patch Now`.
+
 This fork is not affiliated with or endorsed by the original author or by Anthropic. The original
 license and copyright notice are kept in `LICENSE.txt`; the original readme is in
 `docs/UPSTREAM_README.md`.
@@ -47,6 +53,20 @@ Code extension, so it has to be applied again after Claude Code or this extensio
   `fns` array at the end of that file. Only the listed functions are injected into the chat page.
 - In a narrow chat panel a vertical diagram (`flowchart TD`) reads better than a horizontal one.
 - Tested in headless Chromium with Mermaid 12.2.0; not tested on a light theme.
+
+## Privacy and what the extension touches
+
+Checked by reading the source in `dist/` (no network or process-spawning modules are imported, and
+no URLs appear in the code):
+
+- No network requests, no telemetry, no analytics. Nothing leaves your machine.
+- Writes only the two Claude Code files above plus their `.orig` backups (written to a temporary
+  file first, then renamed).
+- Reads (never writes) session records under `~/.claude/projects` and `~/.paseo/agents` to show
+  Paseo titles in the session list; this can be turned off with the `chatex.paseoTitles` setting.
+- Widens the Claude Code chat webview's allowed local resource folders to the workspace folders,
+  `/tmp`, the system temp directory and your home directory, so local images referenced in chat
+  can be displayed. Be aware of this if you open untrusted chat content.
 
 ## License
 
