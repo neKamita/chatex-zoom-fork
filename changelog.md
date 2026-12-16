@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.4
+
+- Own icon (the original author's icon is no longer shipped).
+- Package author is the fork maintainer; the original author stays credited in LICENSE.txt and README.
+- README documents what the extension modifies, reads and writes.
+
 ## 0.1.3
 
 - A new diagram is shown fully fitted (width and height), same as the Fit button.
