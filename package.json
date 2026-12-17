@@ -2,7 +2,7 @@
 	"name": "chatex-zoom-fork",
 	"displayName": "ChatEx Zoom Fork - Mermaid zoom for Claude Code",
 	"description": "%extension.description%",
-	"version": "0.1.4",
+	"version": "0.1.5",
 	"publisher": "nekamita",
 	"author": {
 		"name": "neKamita"

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.5
+
+- Releases are published to Open VSX from GitHub Actions with trusted publishing; no code changes.
+
 ## 0.1.4
 
 - Own icon (the original author's icon is no longer shipped).
