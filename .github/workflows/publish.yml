@@ -1,7 +1,7 @@
-name: Publish to Open VSX
+name: Publish to Open VSX and the Visual Studio Marketplace
 
 # Runs when a version tag such as v0.1.5 is pushed.
-# Authenticates to Open VSX with a short-lived OIDC token (trusted publishing),
+# Authenticates to both registries with short-lived OIDC tokens (trusted publishing),
 # so no access token is stored in the repository.
 on:
   push:
@@ -35,3 +35,7 @@ jobs:
 
       - name: Publish to Open VSX
         run: npx --yes ovsx@latest publish extension.vsix --trusted-publishing
+
+      # After Open VSX on purpose: a Marketplace token-exchange failure must not block the Open VSX release.
+      - name: Publish to Visual Studio Marketplace
+        run: npx --yes @vscode/vsce@latest publish --packagePath extension.vsix --oidc
